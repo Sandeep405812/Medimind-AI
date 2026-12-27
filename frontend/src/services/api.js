@@ -1,7 +1,8 @@
 import axios from "axios";
 
+// Uses VITE_API_URL when deployed, falls back to localhost in dev
 const axiosInstance = axios.create({
-  baseURL: "http://localhost:5000/api",
+  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
   headers: {
     "Content-Type": "application/json",
   },
